@@ -20,6 +20,22 @@ Outputs: al_results.csv, al_curve.png
 - Track: cumulative actives found after each labeling step
 - Compare vs random selection (expected active rate = hit_rate)
 
+## Key Concepts
+- Uncertainty sampling active learning — select compound closest to decision boundary (|p - 0.5|)
+- Pool-based active learning loop with iterative RF retraining
+- Cumulative actives discovered vs random selection baseline
+- scikit-learn `RandomForestClassifier` with ECFP4 fingerprints
+
+## Verification Checklist
+- [x] Initial set of 5 compounds selected with seed=42
+- [x] 15 iterations completed (5 initial + 10 selected)
+- [x] AL finds 13 actives vs 13.3 expected random (negligible advantage)
+- [x] al_results.csv and al_curve.png saved to output/
+
+## Risks
+- 66.7% hit rate makes random selection nearly as effective as any intelligent strategy
+- All-active initial set prevents the model from learning the active/inactive boundary early
+
 ## Actual Results (v1.1)
 
 - **Initial 5 compounds:** 5/5 actives (lucky draw from 66.7% hit rate)
